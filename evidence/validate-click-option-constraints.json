@@ -5,7 +5,7 @@
   "oracle_feature_rc": 0,
   "oracle_regression_rc": 0,
   "nop_feature_rc": 1,
-  "nop_tail": "======================\nFAILED tests/test_feature_generated.py::test_mutually_exclusive_success - Att...\nFAILED tests/test_feature_generated.py::test_mutually_exclusive_conflict - At...\nFAILED tests/test_feature_generated.py::test_depends_on_success - AttributeEr...\nFAILED tests/test_feature_generated.py::test_depends_on_missing_prerequisite\nFAILED tests/test_feature_generated.py::test_standalone_mode_false_usage_error\nFAILED tests/test_feature_generated.py::test_edge_case_combined_constraints\nFAILED tests/test_feature_generated.py::test_edge_case_multiple_mutually_exclusive\n7 failed in 0.04s\n\n",
+  "nop_tail": "======================\nFAILED tests/test_feature_generated.py::test_mutually_exclusive_success - Att...\nFAILED tests/test_feature_generated.py::test_mutually_exclusive_conflict - At...\nFAILED tests/test_feature_generated.py::test_depends_on_success - AttributeEr...\nFAILED tests/test_feature_generated.py::test_depends_on_missing_prerequisite\nFAILED tests/test_feature_generated.py::test_standalone_mode_false_usage_error\nFAILED tests/test_feature_generated.py::test_edge_case_combined_constraints\nFAILED tests/test_feature_generated.py::test_edge_case_multiple_mutually_exclusive\n7 failed in 0.05s\n\n",
   "nop_scores_zero": true,
   "oracle_scores_one": true,
   "valid": true

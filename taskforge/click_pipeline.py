@@ -7,7 +7,7 @@ import shutil
 import subprocess
 import tempfile
 
-from . import llm, repo_tools
+from . import llm
 
 CLICK_REPO = os.path.join(os.path.dirname(__file__), "..", "base-repos", "click")
 BASE_COMMIT = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
