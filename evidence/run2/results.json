@@ -1,0 +1,76 @@
+{
+  "total": 4,
+  "discriminating": 4,
+  "categories": [
+    "account statements and reporting",
+    "overdraft rules and credit limits",
+    "recurring scheduled transfers",
+    "transaction fees and charges"
+  ],
+  "files_touched": [
+    "ledger/accounts.py",
+    "ledger/recurring.py",
+    "ledger/reports.py",
+    "ledger/transactions.py",
+    "tests/test_recurring.py",
+    "tests/test_reports.py"
+  ],
+  "total_tests": 25,
+  "tasks": [
+    {
+      "id": "task-00",
+      "title": "Add Account Overdraft Protection via Linked Backup Accounts",
+      "category": "overdraft rules and credit limits",
+      "difficulty": "medium",
+      "files_changed": [
+        "ledger/accounts.py",
+        "ledger/transactions.py"
+      ],
+      "n_tests": 6,
+      "discriminating": true,
+      "base_summary": "4 failed, 4 passed in 0.02s",
+      "solution_summary": "8 passed in 0.01s"
+    },
+    {
+      "id": "task-01",
+      "title": "Implement Account Statement Generation",
+      "category": "account statements and reporting",
+      "difficulty": "medium",
+      "files_changed": [
+        "ledger/reports.py",
+        "tests/test_reports.py"
+      ],
+      "n_tests": 5,
+      "discriminating": true,
+      "base_summary": "1 error in 0.07s",
+      "solution_summary": "7 passed in 0.01s"
+    },
+    {
+      "id": "task-02",
+      "title": "Implement Recurring Scheduled Transfers Engine",
+      "category": "recurring scheduled transfers",
+      "difficulty": "medium",
+      "files_changed": [
+        "ledger/recurring.py",
+        "tests/test_recurring.py"
+      ],
+      "n_tests": 7,
+      "discriminating": true,
+      "base_summary": "1 error in 0.08s",
+      "solution_summary": "9 passed in 0.02s"
+    },
+    {
+      "id": "task-03",
+      "title": "Implement Transfer and Withdrawal Fee Surcharges",
+      "category": "transaction fees and charges",
+      "difficulty": "medium",
+      "files_changed": [
+        "ledger/transactions.py"
+      ],
+      "n_tests": 7,
+      "discriminating": true,
+      "base_summary": "6 failed, 3 passed in 0.01s",
+      "solution_summary": "9 passed in 0.01s"
+    }
+  ]
+}

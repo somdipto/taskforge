@@ -1,0 +1,170 @@
+{
+  "total": 10,
+  "discriminating": 10,
+  "categories": [
+    "Bundles and Multi-Item Offers",
+    "Pricing & Discounts",
+    "Shipping and Pricing",
+    "cart behaviour and limits",
+    "catalog search and filtering",
+    "inventory and stock edge cases",
+    "loyalty points",
+    "order lifecycle",
+    "refund and return flows",
+    "tax and invoice calculations"
+  ],
+  "files_touched": [
+    "shop/cart.py",
+    "shop/catalog.py",
+    "shop/inventory.py",
+    "shop/loyalty.py",
+    "shop/orders.py",
+    "shop/pricing.py",
+    "tests/test_cart.py",
+    "tests/test_loyalty.py"
+  ],
+  "total_tests": 64,
+  "tasks": [
+    {
+      "id": "task-00",
+      "title": "Implement Coupon Discounts for Carts and Orders",
+      "category": "Pricing & Discounts",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/cart.py",
+        "shop/orders.py"
+      ],
+      "n_tests": 8,
+      "discriminating": true,
+      "base_summary": "7 failed, 3 passed in 0.02s",
+      "solution_summary": "10 passed in 0.01s"
+    },
+    {
+      "id": "task-01",
+      "title": "Automatic Inventory Reservation and Release during Order Lifecycle",
+      "category": "inventory and stock edge cases",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/orders.py"
+      ],
+      "n_tests": 7,
+      "discriminating": true,
+      "base_summary": "6 failed, 3 passed in 0.02s",
+      "solution_summary": "9 passed in 0.02s"
+    },
+    {
+      "id": "task-02",
+      "title": "Order Cancellation with Reason and Inventory Restocking",
+      "category": "order lifecycle",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/inventory.py",
+        "shop/orders.py"
+      ],
+      "n_tests": 5,
+      "discriminating": true,
+      "base_summary": "4 failed, 3 passed in 0.01s",
+      "solution_summary": "7 passed in 0.01s"
+    },
+    {
+      "id": "task-03",
+      "title": "Implement Maximum Item Quantity and Cart Capacity Limits",
+      "category": "cart behaviour and limits",
+      "difficulty": "easy",
+      "files_changed": [
+        "shop/cart.py",
+        "tests/test_cart.py"
+      ],
+      "n_tests": 7,
+      "discriminating": true,
+      "base_summary": "5 failed, 4 passed in 0.01s",
+      "solution_summary": "13 passed in 0.02s"
+    },
+    {
+      "id": "task-04",
+      "title": "Implement Price Range Filtering and Sorting for Catalog Search",
+      "category": "catalog search and filtering",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/catalog.py"
+      ],
+      "n_tests": 10,
+      "discriminating": true,
+      "base_summary": "8 failed, 4 passed in 0.02s",
+      "solution_summary": "12 passed in 0.01s"
+    },
+    {
+      "id": "task-05",
+      "title": "Item-Level Tax Calculations and Category-Based Tax Rates",
+      "category": "tax and invoice calculations",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/cart.py",
+        "shop/catalog.py",
+        "shop/orders.py"
+      ],
+      "n_tests": 4,
+      "discriminating": true,
+      "base_summary": "3 failed, 3 passed in 0.01s",
+      "solution_summary": "6 passed in 0.02s"
+    },
+    {
+      "id": "task-06",
+      "title": "Implement Tiered Shipping Cost Calculation for Carts and Orders",
+      "category": "Shipping and Pricing",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/cart.py",
+        "shop/orders.py",
+        "shop/pricing.py"
+      ],
+      "n_tests": 6,
+      "discriminating": true,
+      "base_summary": "1 error in 0.07s",
+      "solution_summary": "8 passed in 0.02s"
+    },
+    {
+      "id": "task-07",
+      "title": "Implement Item Return and Refund Processing for Delivered Orders",
+      "category": "refund and return flows",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/inventory.py",
+        "shop/orders.py"
+      ],
+      "n_tests": 6,
+      "discriminating": true,
+      "base_summary": "5 failed, 3 passed in 0.02s",
+      "solution_summary": "8 passed in 0.01s"
+    },
+    {
+      "id": "task-08",
+      "title": "Implement Customer Loyalty Points Accrual and Redemption",
+      "category": "loyalty points",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/cart.py",
+        "shop/loyalty.py",
+        "shop/orders.py",
+        "tests/test_loyalty.py"
+      ],
+      "n_tests": 5,
+      "discriminating": true,
+      "base_summary": "1 error in 0.07s",
+      "solution_summary": "7 passed in 0.01s"
+    },
+    {
+      "id": "task-09",
+      "title": "Implement Product Bundles with Special Pricing in Catalog and Cart",
+      "category": "Bundles and Multi-Item Offers",
+      "difficulty": "medium",
+      "files_changed": [
+        "shop/catalog.py"
+      ],
+      "n_tests": 6,
+      "discriminating": true,
+      "base_summary": "1 error in 0.09s",
+      "solution_summary": "8 passed in 0.02s"
+    }
+  ]
+}

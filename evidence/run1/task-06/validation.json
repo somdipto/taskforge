@@ -1,0 +1,11 @@
+{
+  "discriminating": true,
+  "base_run": {
+    "passed": false,
+    "summary": "1 error in 0.07s"
+  },
+  "solution_run": {
+    "passed": true,
+    "summary": "8 passed in 0.02s"
+  }
+}
