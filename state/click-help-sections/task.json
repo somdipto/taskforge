@@ -1,0 +1,21 @@
+{
+  "title": "Native Option Sections in Help Output",
+  "summary": "Add support for organizing command options into named sections in help output via a new 'section' parameter on options and decorators.",
+  "requirements": [
+    "Add a 'section' parameter to the Option class and the @click.option decorator.",
+    "Update Command.format_options to group parameters by their section attribute and render them under distinct section headings.",
+    "Ensure options without a section continue to render under the default 'Options:' heading."
+  ],
+  "acceptance_criteria": [
+    "Help output correctly displays custom option sections with appropriate headings.",
+    "Order of options within sections and order of sections are preserved correctly.",
+    "Comprehensive pytest unit tests cover grouped and ungrouped option help formatting."
+  ],
+  "target_files": [
+    "src/click/core.py",
+    "src/click/decorators.py"
+  ],
+  "difficulty": "medium",
+  "category": "help output / usage formatting",
+  "new_public_names": []
+}

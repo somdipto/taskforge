@@ -1,0 +1,9 @@
+[
+ "tests/test_feature_generated.py::test_mutually_exclusive_success",
+ "tests/test_feature_generated.py::test_mutually_exclusive_conflict",
+ "tests/test_feature_generated.py::test_depends_on_success",
+ "tests/test_feature_generated.py::test_depends_on_missing_prerequisite",
+ "tests/test_feature_generated.py::test_standalone_mode_false_usage_error",
+ "tests/test_feature_generated.py::test_edge_case_combined_constraints",
+ "tests/test_feature_generated.py::test_edge_case_multiple_mutually_exclusive"
+]

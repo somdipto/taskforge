@@ -1,0 +1,12 @@
+{
+  "slug": "click-help-sections",
+  "feature_tests": 5,
+  "regression_tests": 600,
+  "oracle_feature_rc": 0,
+  "oracle_regression_rc": 0,
+  "nop_feature_rc": 1,
+  "nop_tail": "per().__init__(\nE   TypeError: Parameter.__init__() got an unexpected keyword argument 'section'\n=========================== short test summary info ============================\nFAILED tests/test_feature_generated.py::test_option_class_accepts_section - T...\nFAILED tests/test_feature_generated.py::test_decorator_passes_section - TypeE...\nFAILED tests/test_feature_generated.py::test_option_section_help_output - Typ...\nFAILED tests/test_feature_generated.py::test_multiple_sections_order - TypeEr...\nFAILED tests/test_feature_generated.py::test_ungrouped_and_grouped_mixed_order\n5 failed in 0.16s\n\n",
+  "nop_scores_zero": true,
+  "oracle_scores_one": true,
+  "valid": true
+}

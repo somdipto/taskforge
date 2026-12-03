@@ -1,0 +1,26 @@
+{
+  "title": "Add multi-choice interactive prompt function",
+  "summary": "Introduce a new `prompt_multi_choice` utility function in `click.termui` that allows users to interactively select multiple options from a numbered list via CLI prompts.",
+  "requirements": [
+    "Implement `prompt_multi_choice` in `src/click/termui.py` supporting parameters for text, choices, default values, and error streams.",
+    "Display a numbered list of available choices clearly to the user.",
+    "Parse comma- or space-separated numeric indices entered by the user into the corresponding selected choices.",
+    "Validate user input and re-prompt on invalid indices or out-of-range values.",
+    "Respect default selections when user input is empty."
+  ],
+  "acceptance_criteria": [
+    "Calling `prompt_multi_choice` with a list of choices correctly prints the numbered menu.",
+    "Entering valid indices (e.g., '1,3') returns the expected subset of choices.",
+    "Entering invalid input prompts the user again with a helpful validation message.",
+    "Unit tests covering multi-choice prompting, defaults, and error handling pass successfully in `tests/test_termui.py`."
+  ],
+  "target_files": [
+    "src/click/termui.py",
+    "tests/test_termui.py"
+  ],
+  "difficulty": "medium",
+  "category": "prompting and user interaction",
+  "new_public_names": [
+    "prompt_multi_choice"
+  ]
+}

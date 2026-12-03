@@ -1,0 +1,93 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -63,6 +63,10 @@
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
++
++
++
++from .types import Regex as Regex
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -8,6 +8,10 @@
+ import sys
+ import typing as t
+ import uuid
++
++
++
++import re
+ from datetime import datetime
+ from gettext import gettext as _
+ from gettext import ngettext
+@@ -883,6 +887,64 @@
+ 
+     def __repr__(self) -> str:
+         return "BOOL"
++
++
++class Regex(ParamType[str]):
++    """A parameter type that validates string inputs against a regular
++    expression pattern.
++
++    :param pattern: A regular expression string or a pre-compiled
++                    ``re.Pattern`` object.
++    :param message: A custom error message to use when validation fails.
++                    Can use ``{value}`` and ``{pattern}`` placeholders.
++
++    .. versionadded:: 8.5.1
++    """
++
++    name = "regex"
++
++    pattern: str | re.Pattern[str]
++    message: str | None
++
++    def __init__(
++        self,
++        pattern: str | re.Pattern[str],
++        message: str | None = None,
++    ) -> None:
++        self.pattern = pattern
++        self.message = message
++        if isinstance(pattern, str):
++            self._compiled_pattern = re.compile(pattern)
++        else:
++            self._compiled_pattern = pattern
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> str:
++        value_str = str(value)
++        if not self._compiled_pattern.search(value_str):
++            pattern_str = (
++                self.pattern.pattern
++                if hasattr(self.pattern, "pattern")
++                else self.pattern
++            )
++            message = self.message
++            if message is None:
++                message = _("{value!r} does not match the pattern {pattern!r}.").format(
++                    value=value, pattern=pattern_str
++                )
++            else:
++                message = message.format(value=value, pattern=pattern_str)
++            self.fail(message, param, ctx)
++        return value_str
++
++    def __repr__(self) -> str:
++        pattern_str = (
++            self.pattern.pattern
++            if hasattr(self.pattern, "pattern")
++            else self.pattern
++        )
++        return f"Regex({pattern_str!r})"
+ 
+ 
+ class UUIDParameterType(ParamType[uuid.UUID]):
+

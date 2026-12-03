@@ -1,102 +1,88 @@
-# taskforge — Coding Task Factory
+# taskforge
 
-A reusable pipeline that turns an existing codebase into realistic, validated
-software-development tasks, complete with requirements, a working reference
-solution, and automated tests.
+Coding Task Factory — Innodata AI Hackathon, Track 1.
 
-Built for the Innodata AI Hackathon — Challenge 01: Coding Task Factory.
+Generates Harbor 0.25.x task packages for LLM coding-agent evaluation: realistic,
+self-contained FEATURE tasks built on a real open-source repository, each with an
+oracle solution, discriminating tests, and SWE-bench-style fail_to_pass /
+pass_to_pass scoring.
 
-## What it does
+## Base repository
 
-Given any Python repository, taskforge:
+[pallets/click](https://github.com/pallets/click) @ 8.5.1
+(base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause, full test
+suite green at base: 2434 tests).
 
-1. **Analyses** the codebase (file tree + module sources).
-2. **Proposes** a realistic feature task: title, summary, requirements,
-   acceptance criteria, target files, difficulty — the kind of ticket a product
-   manager would actually write.
-3. **Implements** a reference solution: complete new contents for every file
-   the feature touches.
-4. **Writes** a pytest suite covering every acceptance criterion plus edge
-   cases.
-5. **Validates** by execution, not vibes: the generated tests are run against
-   the untouched codebase (must FAIL) and against codebase + reference
-   solution (must PASS). Only tasks whose tests discriminate count.
+## The five tasks (`tasks/`)
 
-The output of each run is a directory of self-contained task packages:
-`task.json`, `requirements.md`, `solution.json`, `tests.json`,
-`validation.json`.
+| Task | Category | Difficulty | Feature tests | Regression ids |
+| --- | --- | --- | --- | --- |
+| click-regex-param-type | new parameter type | easy | 6 | 600 |
+| click-option-constraints | option interdependencies | medium | 7 | 600 |
+| click-help-sections | help output formatting | medium | 5 | 600 |
+| click-clirunner-asserts | testing helpers | easy | 7 | 600 |
+| click-prompt-validate | prompting / interaction | medium | 5 | 600 |
 
-## Why this matters
+Each task starts from the clean base commit and asks for a feature that does not
+exist upstream (checked by name against the base sources before generation).
 
-LLM coding benchmarks are only as good as their tasks. Hand-written tasks do
-not scale; scraped tasks leak into training data. A task factory that
-*executes* its own quality gate produces fresh, private, verifiable tasks on
-demand — for benchmarking, fine-tuning data, or interview pipelines.
+## Package layout (per task)
 
-## Quickstart
-
-```bash
-pip install pytest
-export GEMINI_API_KEY=...          # any Gemini API key
-python -m taskforge.stage_cli propose --repo fixtures/shop --task-dir out/task-01 --category "discount and coupon pricing rules"
-python -m taskforge.stage_cli solve    --repo fixtures/shop --task-dir out/task-01
-python -m taskforge.stage_cli tests    --repo fixtures/shop --task-dir out/task-01
-python -m taskforge.stage_cli validate --repo fixtures/shop --task-dir out/task-01
+```
+tasks/<slug>/
+  instruction.md          task statement for the agent
+  task.toml               metadata incl. repository, base_commit, license
+  environment/Dockerfile  python:3.12-slim, clones click at base_commit, pip -e .
+  solution/solve.sh       oracle: applies solution/patch.diff to /repo
+  solution/patch.diff     unified diff vs base_commit
+  tests/test.sh           verifier: writes reward to /logs/verifier/reward.txt
+  tests/test_feature.py   generated feature tests
+  tests/fail_to_pass.json feature test ids (SWE-bench style)
+  tests/pass_to_pass.json regression test ids from the base suite
 ```
 
-Or run a whole batch (propose → solve → tests → validate per task):
+## Reward semantics
 
-```bash
-./run_task.sh 0    # one task against fixtures/shop
-./run_task2.sh 0   # one task against fixtures/ledger
+`tests/test.sh` implements:
+
+- any `pass_to_pass` failure -> reward 0.0 (the solution broke existing behavior)
+- all `fail_to_pass` pass -> reward 1.0
+- otherwise -> fraction of feature tests passing
+- environment crash -> no reward file (null)
+
+## Validation
+
+Every task was validated locally with a nop/oracle-equivalent harness
+(`taskforge/click_stage.py validate`) that replicates the reward logic without
+Docker: fresh clone at base_commit, `pip install -e .`, then
+
+- **nop**: run feature tests on the clean base -> all fail (reward would be 0.0)
+- **oracle**: apply `solution/patch.diff`, run feature tests (all pass) and the
+  first 200 regression ids (all pass) -> reward would be 1.0
+
+Results: `evidence/validate-*.json` — all five tasks `valid: true`.
+
+On the judges' machines the same check runs in Docker with Harbor:
+
+```
+harbor run -p tasks/<slug> -a nop     # expect 0.0
+harbor run -p tasks/<slug> -a oracle  # expect 1.0
 ```
 
-Aggregate the evidence:
+## Pipeline (`taskforge/`)
 
-```bash
-python -m taskforge.report --run evidence/run1 --repo-name fixtures/shop
-```
+- `click_pipeline.py` — propose (LLM invents a feature, name-checked against the
+  base so it cannot already exist), solve (LLM produces anchored surgical edits:
+  insert_before / insert_after / replace on verbatim anchors, materialized into
+  full files), write_tests (discriminating pytest suite), package builder.
+- `click_stage.py` — stage runner (propose / solve / tests / package / validate)
+  with quality gates: public-name preservation check on every solution, anchor
+  uniqueness, and the nop/oracle validation gate above.
+- `llm.py` — Gemini client (stdlib only).
 
-## Evidence
+`prototype/` holds the earlier synthetic-fixture prototype kept for reference;
+the shipped tasks are all built on the real click repository per the brief.
 
-Two fixture codebases ship with the repo (a shop core and a banking ledger) so
-anyone can reproduce the numbers.
+## License
 
-| Run | Codebase | Tasks | Discriminating | Generated tests |
-|-----|----------|-------|----------------|-----------------|
-| run1 | fixtures/shop | 10 | 10/10 | 64 |
-| run2 | fixtures/ledger | 4 | 4/4 | 25 |
-
-Full tables with per-task base/solution runs: [run1 report](evidence/run1/report.md),
-[run2 report](evidence/run2/report.md).
-
-### Reliability and repeatability
-
-- Validation is deterministic and local: pytest subprocess runs on temp copies
-  of the repo. Same inputs, same verdict.
-- First-pass generation succeeds most of the time; tasks whose reference
-  solution fails its own tests are detected by the validator and regenerated.
-  Across the evidence runs, 12 first-pass generations produced 10 valid tasks
-  (83%), and every regenerated task passed.
-- Diversity comes from a rotating category seed plus an avoid-list of
-  previously generated titles: 14 tasks covered 14 distinct features across
-  pricing, inventory, orders, catalog, tax, shipping, refunds, loyalty,
-  bundles, overdrafts, statements, recurring transfers and fees.
-
-## Design notes
-
-- **Model-agnostic core.** The LLM is one small module (`taskforge/llm.py`,
-  ~60 lines, stdlib-only). The evidence here uses Gemini flash-class models;
-  any chat-completion API can be dropped in.
-- **Staged execution.** Each pipeline stage is a separate CLI call writing
-  artifacts to disk, so runs are resumable, inspectable, and cheap to retry.
-- **Trust nothing, execute everything.** The pipeline never trusts the model's
-  claim that a task works. The validator's base/solution test runs are the
-  only source of truth.
-
-## Limitations
-
-- Python repos only (validation shells out to pytest).
-- Tasks are scoped to standard-library changes by prompt convention.
-- Very large repos need smarter source selection than "include everything
-  under 20 KB per file".
+Task packages are derived from pallets/click (BSD-3-Clause). Pipeline code: MIT.

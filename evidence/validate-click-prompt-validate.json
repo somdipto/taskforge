@@ -1,0 +1,12 @@
+{
+  "slug": "click-prompt-validate",
+  "feature_tests": 5,
+  "regression_tests": 600,
+  "oracle_feature_rc": 0,
+  "oracle_regression_rc": 0,
+  "nop_feature_rc": 1,
+  "nop_tail": "py:144: in __getattr__\n    raise AttributeError(name)\nE   AttributeError: prompt_multi_choice\n=========================== short test summary info ============================\nFAILED tests/test_feature_generated.py::test_prompt_multi_choice_basic - Asse...\nFAILED tests/test_feature_generated.py::test_prompt_multi_choice_space_separated\nFAILED tests/test_feature_generated.py::test_prompt_multi_choice_default - As...\nFAILED tests/test_feature_generated.py::test_prompt_multi_choice_invalid_then_valid\nFAILED tests/test_feature_generated.py::test_prompt_multi_choice_empty_choices\n5 failed in 0.04s\n\n",
+  "nop_scores_zero": true,
+  "oracle_scores_one": true,
+  "valid": true
+}

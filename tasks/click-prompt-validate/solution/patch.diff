@@ -1,0 +1,100 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -50,6 +50,10 @@
+ from .termui import pause as pause
+ from .termui import progressbar as progressbar
+ from .termui import prompt as prompt
++
++
++
++from .termui import prompt_multi_choice as prompt_multi_choice
+ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -343,6 +343,82 @@
+     if abort and not rv:
+         raise Abort()
+     return rv
++
++
++
++
++def prompt_multi_choice(
++    text: str,
++    choices: cabc.Sequence[V],
++    default: cabc.Sequence[V] | None = None,
++    prompt_suffix: str = ": ",
++    show_default: bool = True,
++    err: bool = False,
++) -> list[V]:
++    """Prompts a user to select multiple choices from a numbered list.
++
++    :param text: the text to show for the prompt.
++    :param choices: a sequence of choices.
++    :param default: the default selected choices if input is empty.
++    :param prompt_suffix: a suffix that should be added to the prompt.
++    :param show_default: shows or hides the default values in the prompt.
++    :param err: if set to true the file defaults to ``stderr`` instead of ``stdout``.
++
++    .. versionadded:: 8.5.1
++    """
++    choices_list = list(choices)
++    if not choices_list:
++        raise ValueError("choices cannot be empty")
++
++    for i, choice in enumerate(choices_list, 1):
++        echo(f"{i}. {choice}", err=err)
++
++    default_preview = ""
++    default_indices = []
++    if default is not None:
++        for d in default:
++            try:
++                idx = choices_list.index(d) + 1
++                default_indices.append(str(idx))
++            except ValueError:
++                pass
++        if show_default and default_indices:
++            default_preview = f" [{', '.join(default_indices)}]"
++
++    full_prompt = f"{text}{default_preview}{prompt_suffix}"
++
++    while True:
++        try:
++            value = _readline_prompt(visible_prompt_func, full_prompt, err).strip()
++        except (KeyboardInterrupt, EOFError):
++            raise Abort() from None
++
++        if not value:
++            if default is not None:
++                return list(default)
++            echo(_("Error: invalid input"), err=err)
++            continue
++
++        parts = re.split(r"[,\s]+", value)
++        selected = []
++        valid = True
++        for part in parts:
++            if not part:
++                continue
++            if not part.isdigit():
++                valid = False
++                break
++            idx = int(part)
++            if not (1 <= idx <= len(choices_list)):
++                valid = False
++                break
++            selected.append(choices_list[idx - 1])
++
++        if not valid or not selected:
++            echo(_("Error: invalid input"), err=err)
++            continue
++
++        return selected
+ 
+ 
+ def get_pager_file(
+

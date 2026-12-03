@@ -1,0 +1,26 @@
+{
+  "title": "Add Regex parameter type for regular expression validation",
+  "summary": "Introduce a new click.Regex parameter type that validates and matches string inputs against a regular expression pattern, raising a BadParameter error on failure with a customizable error message.",
+  "requirements": [
+    "Implement a Regex class subclassing ParamType in src/click/types.py.",
+    "Accept a string pattern or pre-compiled re.Pattern object in the constructor.",
+    "Optionally accept a custom error message or format the default message with the pattern.",
+    "Export Regex in click/__init__.py and make it available in click namespace.",
+    "Add unit tests covering successful matches, failed matches, custom error messages, and pre-compiled patterns."
+  ],
+  "acceptance_criteria": [
+    "Input strings matching the regex pattern are successfully validated and returned.",
+    "Input strings failing to match raise a BadParameter exception.",
+    "Custom error messages can be supplied via the constructor.",
+    "Pre-compiled re.Pattern objects work identically to string patterns."
+  ],
+  "target_files": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+  ],
+  "difficulty": "easy",
+  "category": "new parameter type",
+  "new_public_names": [
+    "Regex"
+  ]
+}

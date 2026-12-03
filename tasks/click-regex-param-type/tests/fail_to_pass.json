@@ -1,0 +1,8 @@
+[
+ "tests/test_feature_generated.py::test_regex_success_string_pattern",
+ "tests/test_feature_generated.py::test_regex_failure_string_pattern",
+ "tests/test_feature_generated.py::test_regex_custom_error_message",
+ "tests/test_feature_generated.py::test_regex_compiled_pattern",
+ "tests/test_feature_generated.py::test_regex_none_value",
+ "tests/test_feature_generated.py::test_regex_cli_integration"
+]

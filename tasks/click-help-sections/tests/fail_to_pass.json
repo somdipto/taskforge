@@ -1,0 +1,7 @@
+[
+ "tests/test_feature_generated.py::test_option_class_accepts_section",
+ "tests/test_feature_generated.py::test_decorator_passes_section",
+ "tests/test_feature_generated.py::test_option_section_help_output",
+ "tests/test_feature_generated.py::test_multiple_sections_order",
+ "tests/test_feature_generated.py::test_ungrouped_and_grouped_mixed_order"
+]

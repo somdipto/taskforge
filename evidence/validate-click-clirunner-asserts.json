@@ -1,0 +1,12 @@
+{
+  "slug": "click-clirunner-asserts",
+  "feature_tests": 7,
+  "regression_tests": 600,
+  "oracle_feature_rc": 0,
+  "oracle_regression_rc": 0,
+  "nop_feature_rc": 1,
+  "nop_tail": "====\nFAILED tests/test_feature_generated.py::test_result_assert_success_passing - ...\nFAILED tests/test_feature_generated.py::test_result_assert_success_failing - ...\nFAILED tests/test_feature_generated.py::test_result_assert_failure_passing - ...\nFAILED tests/test_feature_generated.py::test_result_assert_failure_failing_when_zero\nFAILED tests/test_feature_generated.py::test_result_assert_failure_failing_wrong_code\nFAILED tests/test_feature_generated.py::test_result_assert_output - Attribute...\nFAILED tests/test_feature_generated.py::test_result_assert_in_output - Attrib...\n7 failed in 0.04s\n\n",
+  "nop_scores_zero": true,
+  "oracle_scores_one": true,
+  "valid": true
+}

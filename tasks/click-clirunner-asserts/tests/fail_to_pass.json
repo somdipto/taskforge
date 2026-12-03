@@ -1,0 +1,9 @@
+[
+ "tests/test_feature_generated.py::test_result_assert_success_passing",
+ "tests/test_feature_generated.py::test_result_assert_success_failing",
+ "tests/test_feature_generated.py::test_result_assert_failure_passing",
+ "tests/test_feature_generated.py::test_result_assert_failure_failing_when_zero",
+ "tests/test_feature_generated.py::test_result_assert_failure_failing_wrong_code",
+ "tests/test_feature_generated.py::test_result_assert_output",
+ "tests/test_feature_generated.py::test_result_assert_in_output"
+]

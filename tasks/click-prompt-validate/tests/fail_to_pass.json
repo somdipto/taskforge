@@ -1,0 +1,7 @@
+[
+ "tests/test_feature_generated.py::test_prompt_multi_choice_basic",
+ "tests/test_feature_generated.py::test_prompt_multi_choice_space_separated",
+ "tests/test_feature_generated.py::test_prompt_multi_choice_default",
+ "tests/test_feature_generated.py::test_prompt_multi_choice_invalid_then_valid",
+ "tests/test_feature_generated.py::test_prompt_multi_choice_empty_choices"
+]

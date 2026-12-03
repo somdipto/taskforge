@@ -1,0 +1,177 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -18,10 +18,18 @@
+ from .decorators import argument as argument
+ from .decorators import command as command
+ from .decorators import confirmation_option as confirmation_option
++
++
++
++from .decorators import depends_on as depends_on
+ from .decorators import custom_version_option as custom_version_option
+ from .decorators import group as group
+ from .decorators import help_option as help_option
+ from .decorators import make_pass_decorator as make_pass_decorator
++
++
++
++from .decorators import mutually_exclusive as mutually_exclusive
+ from .decorators import option as option
+ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1033,6 +1033,10 @@
+     hidden: bool
+     deprecated: bool | str
+ 
++
++
++    constraints: list[tuple[str, t.Any]]
++
+     def __init__(
+         self,
+         name: str | None,
+@@ -1047,6 +1051,7 @@
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        constraints: list[tuple[str, t.Any]] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1081,10 @@
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++
++
++
++        self.constraints = constraints or []
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1364,6 +1373,46 @@
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _find_parameter_by_name_or_opt(self, ctx: Context, opt_id: str) -> Parameter | None:
++        for param in self.get_params(ctx):
++            if param.name == opt_id or opt_id in param.opts or opt_id in param.secondary_opts:
++                return param
++        return None
++
++    def validate_constraints(self, ctx: Context) -> None:
++        for kind, data in self.constraints:
++            if kind == "mutually_exclusive":
++                provided_opts = []
++                for opt_id in data:
++                    param = self._find_parameter_by_name_or_opt(ctx, opt_id)
++                    if param is not None and param.name:
++                        source = ctx.get_parameter_source(param.name)
++                        if source is not None and source != ParameterSource.DEFAULT:
++                            provided_opts.append(opt_id)
++                if len(provided_opts) > 1:
++                    opt_str = ", ".join(repr(o) for o in provided_opts)
++                    ctx.fail(f"Options {opt_str} are mutually exclusive.")
++            elif kind == "depends_on":
++                opt_id, req_id = data
++                param = self._find_parameter_by_name_or_opt(ctx, opt_id)
++                req_param = self._find_parameter_by_name_or_opt(ctx, req_id)
++
++                is_provided = False
++                if param is not None and param.name:
++                    source = ctx.get_parameter_source(param.name)
++                    if source is not None and source != ParameterSource.DEFAULT:
++                        is_provided = True
++
++                if is_provided:
++                    req_provided = False
++                    if req_param is not None and req_param.name:
++                        req_source = ctx.get_parameter_source(req_param.name)
++                        if req_source is not None and req_source != ParameterSource.DEFAULT:
++                            req_provided = True
++                    if not req_provided:
++                        ctx.fail(f"Option {opt_id!r} requires option {req_id!r}.")
++
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1373,6 +1422,10 @@
+ 
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
++
++
++
++        self.validate_constraints(ctx)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -229,6 +229,17 @@
+             del f.__click_params__  # type: ignore
+             params.extend(reversed(decorator_params))
+ 
++        attr_constraints = attrs.pop("constraints", None)
++        constraints = attr_constraints if attr_constraints is not None else []
++
++        try:
++            decorator_constraints = f.__click_constraints__  # type: ignore
++        except AttributeError:
++            pass
++        else:
++            del f.__click_constraints__  # type: ignore
++            constraints.extend(reversed(decorator_constraints))
++
+         if attrs.get("help") is None:
+             attrs["help"] = f.__doc__
+ 
+@@ -245,7 +256,7 @@
+             if sep and suffix in {"command", "cmd", "group", "grp"}:
+                 cmd_name = cmd_left
+ 
+-        cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
++        cmd = cls(name=cmd_name, callback=f, params=params, constraints=constraints, **attrs)
+         cmd.__doc__ = f.__doc__
+         return cmd
+ 
+@@ -319,6 +330,33 @@
+             f.__click_params__ = []  # type: ignore
+ 
+         f.__click_params__.append(param)  # type: ignore
++
++
++
++
++def _constraint_memo(f: t.Callable[..., t.Any], constraint: tuple[str, t.Any]) -> None:
++    if isinstance(f, Command):
++        f.constraints.append(constraint)
++    else:
++        if not hasattr(f, "__click_constraints__"):
++            f.__click_constraints__ = []
++        f.__click_constraints__.append(constraint)
++
++
++def mutually_exclusive(*options: str) -> t.Callable[[FC], FC]:
++    """Enforce that at most one option from the specified set can be provided."""
++    def decorator(f: FC) -> FC:
++        _constraint_memo(f, ("mutually_exclusive", options))
++        return f
++    return decorator
++
++
++def depends_on(option_name: str, required_option: str) -> t.Callable[[FC], FC]:
++    """Ensure that specifying option_name requires required_option to also be present."""
++    def decorator(f: FC) -> FC:
++        _constraint_memo(f, ("depends_on", (option_name, required_option)))
++        return f
++    return decorator
+ 
+ 
+ def argument(
+

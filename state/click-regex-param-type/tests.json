@@ -1,0 +1,11 @@
+{
+  "test_file": "import re\nimport pytest\nimport click\nfrom click.testing import CliRunner\n\n\ndef test_regex_success_string_pattern():\n    param_type = click.Regex(r\"^\\d{3}$\")\n    assert param_type(\"123\") == \"123\"\n\n\ndef test_regex_failure_string_pattern():\n    param_type = click.Regex(r\"^\\d{3}$\")\n    with pytest.raises(click.BadParameter):\n        param_type(\"abc\")\n\n\ndef test_regex_custom_error_message():\n    param_type = click.Regex(r\"^\\d{3}$\", message=\"Value must be a 3-digit number.\")\n    with pytest.raises(click.BadParameter) as exc_info:\n        param_type(\"abc\")\n    assert \"Value must be a 3-digit number.\" in str(exc_info.value)\n\n\ndef test_regex_compiled_pattern():\n    pattern = re.compile(r\"^[a-z]+$\")\n    param_type = click.Regex(pattern)\n    assert param_type(\"hello\") == \"hello\"\n    with pytest.raises(click.BadParameter):\n        param_type(\"HELLO\")\n\n\ndef test_regex_none_value():\n    param_type = click.Regex(r\"^\\d+$\")\n    assert param_type(None) is None\n\n\ndef test_regex_cli_integration():\n    @click.command()\n    @click.option(\"--code\", type=click.Regex(r\"^[A-Z]{2}-\\d{4}$\"))\n    def cli(code):\n        click.echo(f\"Code: {code}\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, [\"--code\", \"AB-1234\"])\n    assert result.exit_code == 0\n    assert \"Code: AB-1234\" in result.output\n\n    result_fail = runner.invoke(cli, [\"--code\", \"invalid\"])\n    assert result_fail.exit_code != 0\n    assert \"Error\" in result_fail.output\n",
+  "checks": [
+    "Verify input strings matching regex pattern are successfully validated and returned.",
+    "Verify input strings failing to match raise a BadParameter exception.",
+    "Verify custom error messages supplied via constructor are used.",
+    "Verify pre-compiled re.Pattern objects work identically to string patterns.",
+    "Verify None values are correctly handled and bypassed.",
+    "Verify full CLI integration using click.testing.CliRunner with the Regex parameter type."
+  ]
+}

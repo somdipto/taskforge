@@ -1,0 +1,47 @@
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1295,14 +1295,22 @@
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        sections: dict[str | None, list[tuple[str, str]]] = {}
++        section_order: list[str | None] = []
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
+-
+-        if opts:
+-            with formatter.section(_("Options")):
++                section = getattr(param, "section", None)
++                if section not in sections:
++                    sections[section] = []
++                    section_order.append(section)
++                sections[section].append(rv)
++
++        for section in section_order:
++            opts = sections[section]
++            heading = section if section is not None else _("Options")
++            with formatter.section(heading):
+                 formatter.write_dl(opts)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+@@ -2998,6 +3006,7 @@
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        section: str | None = None,
+         deprecated: bool | str = False,
+         **attrs: t.Any,
+     ) -> None:
+@@ -3053,6 +3062,7 @@
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.section = section
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+

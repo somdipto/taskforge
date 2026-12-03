@@ -1,0 +1,12 @@
+{
+ "slug": "click-regex-param-type",
+ "feature_tests": 6,
+ "regression_tests": 600,
+ "oracle_feature_rc": 0,
+ "oracle_regression_rc": 0,
+ "nop_feature_rc": 1,
+ "nop_tail": "eError: Regex\n=========================== short test summary info ============================\nFAILED tests/test_feature_generated.py::test_regex_success_string_pattern - A...\nFAILED tests/test_feature_generated.py::test_regex_failure_string_pattern - A...\nFAILED tests/test_feature_generated.py::test_regex_custom_error_message - Att...\nFAILED tests/test_feature_generated.py::test_regex_compiled_pattern - Attribu...\nFAILED tests/test_feature_generated.py::test_regex_none_value - AttributeErro...\nFAILED tests/test_feature_generated.py::test_regex_cli_integration - Attribut...\n6 failed in 0.03s\n\n",
+ "nop_scores_zero": true,
+ "oracle_scores_one": true,
+ "valid": true
+}
