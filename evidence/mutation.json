@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "click-regex-param-type",
+  "mutation": "dropped-hunk",
+  "feature_tests": 6,
+  "applied": true,
+  "mutant_passed": 0,
+  "reward_if_agent_submitted_mutation": 0.0,
+  "caught": true
+ },
+ {
+  "slug": "click-option-constraints",
+  "mutation": "dropped-hunk",
+  "feature_tests": 7,
+  "applied": true,
+  "mutant_passed": 0,
+  "reward_if_agent_submitted_mutation": 0.0,
+  "caught": true
+ },
+ {
+  "slug": "click-help-sections",
+  "mutation": "dropped-hunk",
+  "feature_tests": 5,
+  "applied": true,
+  "mutant_passed": 0,
+  "reward_if_agent_submitted_mutation": 0.0,
+  "caught": true
+ },
+ {
+  "slug": "click-clirunner-asserts",
+  "mutation": "dropped-hunk",
+  "feature_tests": 7,
+  "applied": true,
+  "mutant_passed": 0,
+  "reward_if_agent_submitted_mutation": 0.0,
+  "caught": true
+ },
+ {
+  "slug": "click-prompt-validate",
+  "mutation": "dropped-hunk",
+  "feature_tests": 5,
+  "applied": true,
+  "mutant_passed": 0,
+  "reward_if_agent_submitted_mutation": 0.0,
+  "caught": true
+ }
+]
